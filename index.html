@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Image Slider</title>
+
+    <style>
+        .slider {
+            width: 300px;
+            margin: 50px auto;
+            text-align: center;
+        }
+
+        img {
+            width: 100%;
+            display: none
+        }
+    </style>
+</head>
+<body>
+
+<div class="slider">
+    <img src="./png.jpeg">
+    <img src="./png1.png">
+    <img src="./png2.jpeg">
+    <img src="./png3.jpeg">
+
+    <br>
+    <button onclick="prev()">Prev</button>
+    <button onclick="next()">Next</button>
+</div>
+
+<script>
+    let images = document.getElementsByTagName("img");
+    let index = 0
+    let timer
+
+    function showImage() {
+        for (let i = 0; i < images.length; i++) {
+            images[i].style.display = "none"
+        }
+        images[index].style.display = "block"
+    }
+
+    function startAutoSlide() {
+        timer = setInterval(next, 3000)
+    }
+
+    function next() {
+        clearInterval(timer)
+        index++
+        if (index >= images.length) {
+            index = 0
+        }
+        showImage()
+        startAutoSlide()
+    }
+
+    function prev() {
+        clearInterval(timer)
+        index--
+        if (index < 0) {
+            index = images.length - 1
+        }
+        showImage()
+        startAutoSlide()
+    }
+    showImage()
+    startAutoSlide()
+</script>
+
+</body>
+</html>
